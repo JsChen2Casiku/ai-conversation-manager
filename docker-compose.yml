@@ -1,0 +1,22 @@
+services:
+  ai-conversation-manager:
+    build: .
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      APP_PASSWORD: ${APP_PASSWORD:?APP_PASSWORD is required}
+      APP_BIND: 0.0.0.0:8787
+      CLAUDE_ROOT: /data/claude
+      OPENCODE_ROOT: /data/opencode
+      CODEX_ROOT: /data/codex
+    volumes:
+      - type: bind
+        source: ${CLAUDE_HOST_DIR}
+        target: /data/claude
+      - type: bind
+        source: ${OPENCODE_HOST_DIR}
+        target: /data/opencode
+      - type: bind
+        source: ${CODEX_HOST_DIR}
+        target: /data/codex
+

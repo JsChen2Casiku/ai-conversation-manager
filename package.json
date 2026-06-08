@@ -1,0 +1,19 @@
+{
+  "name": "ai-conversation-manager",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:web": "pnpm --filter @ai-conversation-manager/frontend dev",
+    "build": "pnpm --filter @ai-conversation-manager/frontend build",
+    "typecheck": "pnpm --filter @ai-conversation-manager/frontend typecheck",
+    "dev:desktop": "pnpm --filter @ai-conversation-manager/desktop tauri dev",
+    "build:desktop": "pnpm --filter @ai-conversation-manager/desktop tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.2.0",
+    "typescript": "^5.7.0"
+  },
+  "packageManager": "pnpm@10.5.0"
+}
+
